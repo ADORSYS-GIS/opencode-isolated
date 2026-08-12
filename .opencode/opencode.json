@@ -1,0 +1,30 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugin": [],
+  "enabled_providers": [
+    "isolated_provider"
+  ],
+  "mcp": {},
+  "default_agent": "build",
+  "provider": {
+    "isolated_provider": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Isolate Provider",
+      "options": {
+        "baseURL": "https://api.ai.camer.digital/v1",
+        "headers": {
+          "Authorization": "Bearer {env:CAMER_DIGITAL_API_KEY}"
+        }
+      },
+      "models": {
+        "qwen3-5-2b-local": {
+          "name": "Qwen3.5 2b",
+          "limit": {
+            "context": 262144,
+            "output": 16384
+          }
+        }
+      }
+    }
+  }
+}
